@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Chess
+Comment=Play chess on a 3D board
+Exec=chess
+Icon=com.mancorporation.Chess
+Terminal=false
+Type=Application
+Categories=Game;BoardGame;GTK;GNOME;
+Keywords=chess;board;game;
+StartupNotify=true

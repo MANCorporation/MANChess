@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d08a4a"/>
+      <stop offset="1" stop-color="#a8642c"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6f3b16"/>
+      <stop offset="0.5" stop-color="#86491d"/>
+      <stop offset="1" stop-color="#6f3b16"/>
+    </linearGradient>
+    <linearGradient id="piece" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#f6f5f4"/>
+      <stop offset="1" stop-color="#d4d2ce"/>
+    </linearGradient>
+    <linearGradient id="pieceBase" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f6f5f4"/>
+      <stop offset="1" stop-color="#c0bfbc"/>
+    </linearGradient>
+    <clipPath id="inner">
+      <rect x="22" y="20" width="84" height="76" rx="5"/>
+    </clipPath>
+  </defs>
+
+  <!-- board: side, then top face -->
+  <rect x="10" y="18" width="108" height="96" rx="14" fill="url(#side)"/>
+  <rect x="10" y="10" width="108" height="96" rx="14" fill="url(#frame)"/>
+  <rect x="10.5" y="10.5" width="107" height="95" rx="13.5" fill="none" stroke="#ffffff" stroke-opacity="0.18"/>
+
+  <!-- 4x4 checkerboard -->
+  <g clip-path="url(#inner)">
+    <rect x="22" y="20" width="84" height="76" fill="#f3e3bd"/>
+    <g fill="#b56f35">
+      <rect x="43" y="20" width="21" height="19"/>
+      <rect x="85" y="20" width="21" height="19"/>
+      <rect x="22" y="39" width="21" height="19"/>
+      <rect x="64" y="39" width="21" height="19"/>
+      <rect x="43" y="58" width="21" height="19"/>
+      <rect x="85" y="58" width="21" height="19"/>
+      <rect x="22" y="77" width="21" height="19"/>
+      <rect x="64" y="77" width="21" height="19"/>
+    </g>
+  </g>
+  <rect x="22" y="20" width="84" height="76" rx="5" fill="none" stroke="#7a4019" stroke-opacity="0.35"/>
+
+  <!-- knight shadow -->
+  <ellipse cx="68" cy="99" rx="27" ry="5.5" fill="#000000" fill-opacity="0.28"/>
+
+  <!-- knight -->
+  <rect x="40" y="88" width="50" height="11" rx="4" fill="#9a9996"/>
+  <rect x="40" y="86" width="50" height="10" rx="4" fill="url(#pieceBase)"/>
+  <rect x="46" y="80" width="38" height="8" rx="3" fill="url(#pieceBase)"/>
+  <path d="M50 81
+           C45 66 45 49 56 36
+           L61 30 L62 20 L70 26
+           C79 29 87 37 93 46
+           C96 50 94 55 89 55
+           L79 54
+           C74 58 74 66 80 74
+           C82 77 83 79 83 81 Z"
+        fill="url(#piece)" stroke="#77767b" stroke-opacity="0.55" stroke-width="1.2" stroke-linejoin="round"/>
+  <!-- mane -->
+  <path d="M56 36 C49 46 48 60 50 74" fill="none" stroke="#c0bfbc" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- eye and nostril -->
+  <ellipse cx="73" cy="37" rx="2.6" ry="2.2" fill="#3d3846"/>
+  <circle cx="89" cy="49" r="1.4" fill="#9a9996"/>
+</svg>

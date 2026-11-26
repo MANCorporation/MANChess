@@ -1,0 +1,14 @@
+This is the Chess Pieces Asset Pack! Thank you for downloading the pack!
+------------------------------
+
+License:
+
+CC0 1.0 Universal (CC0 1.0) 
+https://creativecommons.org/publicdomain/zero/1.0
+
+------------------------------
+
+Credits:
+
+Models by Steek Stook 
+Chess Board Texture - "Chess game Staunton No. 6 perfil view 5" by Wilfredor (https://commons.wikimedia.org/wiki/User:Wilfredor "User:Wilfredor"), used under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) 

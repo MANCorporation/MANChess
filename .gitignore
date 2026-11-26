@@ -1,0 +1,5 @@
+/target
+/dist
+/build-dir
+/.flatpak-builder
+/packaging/appimage/tools

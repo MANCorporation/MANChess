@@ -1,0 +1,56 @@
+name: Packages
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  flatpak:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-50
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v4
+      - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+        with:
+          bundle: Chess.flatpak
+          manifest-path: packaging/flatpak/com.mancorporation.Chess.yml
+          cache-key: flatpak-builder-${{ github.sha }}
+
+  appimage:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    steps:
+      - name: Install dependencies
+        run: |
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+            build-essential ca-certificates curl file git pkg-config \
+            libgtk-4-dev libadwaita-1-dev librsvg2-bin librsvg2-common libglib2.0-bin
+          curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal
+      - uses: actions/checkout@v4
+      - name: Build AppImage
+        run: |
+          . "$HOME/.cargo/env"
+          ./packaging/appimage/build-appimage.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Chess-AppImage
+          path: dist/*.AppImage
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: brew install gtk4 libadwaita librsvg adwaita-icon-theme
+      - name: Build Chess.app
+        run: |
+          ./packaging/macos/build-app.sh
+          cd dist && ditto -c -k --keepParent Chess.app Chess-macOS.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Chess-macOS
+          path: dist/Chess-macOS.zip

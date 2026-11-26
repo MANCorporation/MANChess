@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.mancorporation.Chess</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Chess</name>
+  <summary>Play chess on a 3D board</summary>
+  <developer id="com.mancorporation">
+    <name>MAN Corporation</name>
+  </developer>
+  <description>
+    <p>
+      Chess is a 3D chess game with a wooden board, smoothly animated pieces
+      and a computer opponent with five strength levels.
+    </p>
+    <ul>
+      <li>Drag pieces or click to move, with legal moves outlined</li>
+      <li>Hints, take-backs and a game log</li>
+      <li>Play against the computer or a friend</li>
+      <li>Follows the system light/dark style and accent colour</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">com.mancorporation.Chess.desktop</launchable>
+  <categories>
+    <category>Game</category>
+    <category>BoardGame</category>
+  </categories>
+  <keywords>
+    <keyword>chess</keyword>
+    <keyword>board game</keyword>
+  </keywords>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="10" date="2026-11-26">
+      <description>
+        <p>Bigger pieces, slower and smoother animations, outlined legal moves and a new icon.</p>
+      </description>
+    </release>
+  </releases>
+</component>
